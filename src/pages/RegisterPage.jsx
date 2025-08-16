@@ -6,7 +6,9 @@ import { useNavigate } from "react-router-dom";
 const RegisterPage = () => {
   const [form, setForm] = useState({ username: "", email: "", password: "" });
   const navigate = useNavigate();
-
+  React.useEffect(() => {
+    localStorage.removeItem("token");
+  }, []);
   const handleRegister = async () => {
     try {
       const response = await fetch("http://localhost:8000/api/register", {

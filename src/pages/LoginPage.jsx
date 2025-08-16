@@ -8,7 +8,9 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-
+  React.useEffect(() => {
+    localStorage.removeItem("token");
+  }, []);
   const handleLogin = async () => {
     try {
       const response = await fetch("http://localhost:8000/api/login", {
